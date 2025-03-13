@@ -533,7 +533,8 @@ class _EditorScreenState extends State<EditorScreen> {
   Widget editor() {
     return QuillEditorNew(
         text: widget.htmlContent,
-        hintText: 'Hint text goes here',
+        hintText: '',
+        //'Hint text goes here',
         controller: controller,
         isEnabled: true,
         ensureVisible: false,

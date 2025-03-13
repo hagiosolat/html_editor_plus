@@ -119,7 +119,7 @@ class WebViewXController extends ChangeNotifier
     List<dynamic> params,
   ) async {
     final jsCode = HtmlUtils.buildJsFunction(name, params);
-    print("jscode: $jsCode");
+   // print("jscode: $jsCode");
     try {
       // This basically will transform a "raw" call (evaluateJavascript)
       // into a little bit more "typed" call, that is - calling a method.
@@ -128,9 +128,9 @@ class WebViewXController extends ChangeNotifier
       );
 
       if (result is String) {
-        print("result: $result");
+      //  print("result: $result");
         if (result.isEmpty) {
-          print("result: Empty");
+         // print("result: Empty");
           //var result = await connector.runJavaScript(jsCode);
           //return result;
         }
@@ -157,7 +157,7 @@ class WebViewXController extends ChangeNotifier
       // Handle cases where result is null or JavaScript fails
       if (true) {
         // Use runJavaScript for void JS functions
-        print(e.toString());
+     //   print(e.toString());
         //var result = await connector.runJavaScript(jsCode);
         //return result;
       }

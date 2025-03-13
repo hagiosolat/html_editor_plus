@@ -525,9 +525,9 @@ async function replaceVideoWithThumbnail(htmlContent) {
 
         if (videoSrc) {
             try {
-                console.log(`\${videoSrc}`);
+                console.log(`${videoSrc}`);
                 const thumbnailUrl = await getYouTubeThumbnail(videoSrc);
-                console.log(`This is the generated thumbnail \${thumbnailUrl}`);
+                console.log(`This is the generated thumbnail ${thumbnailUrl}`);
                 const thumbnailWithButton = insertThumbnailWithPlayButton(thumbnailUrl, videoSrc);
 
                 iframe.parentNode.replaceChild(thumbnailWithButton, iframe);
@@ -549,8 +549,8 @@ async function replaceVideoWithThumbnail(htmlContent) {
         if (videoSrc) {
             try {
                 //Create an <img> tag with the thumbnail URL
-                console.log(`This is the width of the video \${width}`);
-                console.log(`This is the height of the video \${height}`);
+                // console.log(`This is the width of the video ${width}`);
+                // console.log(`This is the height of the video ${height}`);
 
 
                 //  const thumbnailUrl = await generateThumbnail(videoSrc);
@@ -676,7 +676,7 @@ function setVideoPosition(videoPosition) {
 
 
 function enableEditor(isEnabled) {
-    console.log(`Is the editor enable printing \${isEnabled}`);
+ //   console.log(`Is the editor enable printing ${isEnabled}`);
     window.quilleditor.enable(isEnabled);
     return '';
 }

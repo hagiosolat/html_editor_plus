@@ -2,8 +2,8 @@ import 'dart:convert';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:html_editor_plus_package/src/html_text.dart';
 import '../../../../../html_editor_plus_package.dart';
-import '../../../../html_text.dart';
 import '../../../../core/edit_table_drop_down.dart';
 import '../../../../core/webviewx/src/models/scroll_position.dart';
 import '../../../../core/webviewx/src/models/selection_model.dart';
@@ -202,21 +202,83 @@ class QuillEditorNewState extends ConsumerState<QuillEditorNew> {
 
   @override
   void initState() {
-    // ref.read(editorControllerProvider.notifier).getJavaScriptFunc();
     _fontFamily = widget.textStyle?.fontFamily ?? 'Roboto';
     _encodedStyle = Uri.encodeFull(_fontFamily);
     isEnabled = widget.isEnabled;
     _currentHeight = widget.minHeight;
     // print("The current height is this $_currentHeight");
+    // Future.microtask((){
+    //       ref.read(editorControllerProvider.notifier).startIsolateAndLoadHtml({
+    //     'fontFamily': _fontFamily,
+    //     'backgroundColor': widget.backgroundColor,
+    //     'encodedStyle': _encodedStyle,
+    //     'hintTextPadding': widget.hintTextPadding,
+    //     'hintTextStyle': widget.hintTextStyle,
+    //     'hintText': widget.hintText,
+    //     'textStyle': widget.textStyle,
+    //     'isEnabled': widget.isEnabled,
+    //     'hintTextAlign': widget.hintTextAlign,
+    //     'inputAction': widget.inputAction,
+    //     'minHeight': widget.minHeight,
+    //     'padding': widget.padding,
+    //   });
+    // });
+
+    // WidgetsBinding.instance.addPostFrameCallback((_) {
+
+    // });
     super.initState();
   }
 
   @override
   Widget build(BuildContext context) {
     final state = ref.watch(editorControllerProvider);
+    // return LayoutBuilder(builder: (context, constraints) {
+    //   final width = constraints.maxWidth;
+    //  // return _buildEditorView(context: context, width: width, scripts: state!);
+    //   //return Text(state ?? 'No data at the moment yet');
+    //   return state.when(
+    //       data: (data) {
+    //         print(
+    //             '@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@Data at the UI $data');
+    //         _initialContent = data;
+    //         return _buildEditorView(
+    //             context: context, width: width, scripts: data);
+    //       },
+    //       loading: () => Center(
+    //             child: CircularProgressIndicator(
+    //               color: Colors.green,
+    //               strokeWidth: 0.3,
+    //             ),
+    //           ),
+    //       error: (e, _) => Column(
+    //             children: [
+    //               Icon(Icons.error),
+    //               Text(e.toString()),
+    //             ],
+    //           ));
+    // });
+
     return state.when(
         data: (data) => LayoutBuilder(builder: (context, constraints) {
+             // print(data);
               // print(data['imageBlotScript']);
+              _initialContent = getQuillPage(
+                width: constraints.maxWidth,
+                quillJsScript: data,
+                fontFamily: _fontFamily,
+                backgroundColor: widget.backgroundColor,
+                encodedStyle: _encodedStyle,
+                hintTextPadding: widget.hintTextPadding,
+                hintTextStyle: widget.hintTextStyle,
+                hintText: widget.hintText,
+                textStyle: widget.textStyle,
+                isEnabled: widget.isEnabled,
+                hintTextAlign: widget.hintTextAlign,
+                inputAction: widget.inputAction,
+                minHeight: widget.minHeight,
+                padding: widget.padding,
+              );
               return _buildEditorView(
                 context: context,
                 width: constraints.maxWidth,
@@ -242,22 +304,7 @@ class QuillEditorNewState extends ConsumerState<QuillEditorNew> {
     required double width,
     required String scripts,
   }) {
-    _initialContent = getQuillPage(
-      width: width,
-      quillJsScript: scripts,
-      fontFamily: _fontFamily,
-      backgroundColor: widget.backgroundColor,
-      encodedStyle: _encodedStyle,
-      hintTextPadding: widget.hintTextPadding,
-      hintTextStyle: widget.hintTextStyle,
-      hintText: widget.hintText,
-      textStyle: widget.textStyle,
-      isEnabled: widget.isEnabled,
-      hintTextAlign: widget.hintTextAlign,
-      inputAction: widget.inputAction,
-      minHeight: widget.minHeight,
-      padding: widget.padding,
-    );
+    //  _initialContent = scripts;
     return Stack(
       children: [
         WebViewX(
@@ -268,7 +315,7 @@ class QuillEditorNewState extends ConsumerState<QuillEditorNew> {
           onPageStarted: (s) {
             _editorLoaded = false;
             if (kIsWeb) {
-              Future.delayed(const Duration(milliseconds: 30)).then((value) {
+              Future.delayed(const Duration(microseconds: 2)).then((value) {
                 widget.controller.enableEditor(isEnabled);
                 if (widget.text != null) {
                   setHtmlTextToEditor(widget.text!);
@@ -283,7 +330,7 @@ class QuillEditorNewState extends ConsumerState<QuillEditorNew> {
           width: width,
           onWebViewCreated: (controller) => _webviewController = controller,
           onPageFinished: (src) {
-            Future.delayed(const Duration(milliseconds: 30)).then((value) {
+            Future.delayed(const Duration(microseconds: 1)).then((value) {
               _editorLoaded = true;
               debugPrint('_editorLoaded $_editorLoaded');
               if (mounted) {
@@ -720,13 +767,11 @@ class QuillEditorNewState extends ConsumerState<QuillEditorNew> {
 
   /// a private method to undo the history
   Future _undo() async {
-    print('Trying undo function of the toolbar');
     return await _webviewController.callJsMethod("undo", []);
   }
 
   /// a private method to redo the history
   Future _redo() async {
-    print('redo private callings');
     return await _webviewController.callJsMethod("redo", []);
   }
 
