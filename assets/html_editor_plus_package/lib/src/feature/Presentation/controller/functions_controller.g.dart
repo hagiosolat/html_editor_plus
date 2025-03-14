@@ -6,7 +6,7 @@ part of 'functions_controller.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-String _$editorControllerHash() => r'2f28bc2d06ada57eed243e16ac352205b9eead07';
+String _$editorControllerHash() => r'4111fd7178c046f32e2e73f3aee34907eade8dd8';
 
 /// See also [EditorController].
 @ProviderFor(EditorController)

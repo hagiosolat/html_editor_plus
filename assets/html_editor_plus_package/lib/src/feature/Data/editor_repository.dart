@@ -127,8 +127,7 @@ class EditorRepository {
           padding-top:${padding?.top ?? '0'}px;
           padding-bottom:${padding?.bottom ?? '0'}px;
           min-height:100%;
-          min-width:100%
-        
+          min-width:100%        
           contenteditable: true !important;
           data-gramm: false !important;
          

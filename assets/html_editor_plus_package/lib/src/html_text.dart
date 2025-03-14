@@ -238,8 +238,6 @@ String getQuillPage({
               }
             });*/
             
-         
-         
             function applyGoogleKeyboardWorkaround(editor) {
               try {
               
